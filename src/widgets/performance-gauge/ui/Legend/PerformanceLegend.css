@@ -1,0 +1,46 @@
+.gauge-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gauge-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gauge-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.gauge-legend__dot--fact {
+  background: #4f6df5;
+}
+
+.gauge-legend__dot--plan {
+  background: #e5e7eb;
+  border: 1px solid #cbd5f5;
+}
+
+.gauge-legend__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gauge-legend__label {
+  font-size: 12px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.gauge-legend__value {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
