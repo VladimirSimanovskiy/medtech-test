@@ -7,7 +7,6 @@ export const DashboardPage = () => {
     <div className="app">
       <header className="app-header">
         <h1>Дашборд</h1>
-        <p>Оба задания на одной странице</p>
       </header>
 
       <div className="dashboard-grid">

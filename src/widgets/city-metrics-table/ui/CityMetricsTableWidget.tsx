@@ -1,36 +1,37 @@
-import { buildCitySummaries, formatPercent, rows } from '@/entities/metrics'
-import { Card } from '@/shared/ui'
-import './CityMetricsTableWidget.css'
+import { buildCitySummaries, formatPercent, rows } from "@/entities/metrics";
+import { Card } from "@/shared/ui";
+import "./CityMetricsTableWidget.css";
+
+const threshold = 80;
 
 export const CityMetricsTableWidget = () => {
-  const cities = Array.from(new Set(rows.map((row) => row.city)))
-  const data = buildCitySummaries(rows, cities)
+  const cities = Array.from(new Set(rows.map((row) => row.city)));
+  const data = buildCitySummaries(rows, cities);
 
   return (
     <Card title="Задание 2">
-      <table className="metrics-table">
-        <thead>
-          <tr>
-            <th>Город</th>
-            <th>% вып</th>
-            <th>факт</th>
-            <th>Медиана</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((row) => (
-            <tr key={row.city}>
-              <td>{row.city}</td>
-              <td>{formatPercent(row.percent)}</td>
-              <td>{row.factSum}</td>
-              <td>{row.medianFact}</td>
+      <div className="metrics-table-wrapper">
+        <table className="metrics-table">
+          <thead>
+            <tr>
+              <th>Город</th>
+              <th>% выполнения</th>
+              <th>Факт</th>
+              <th>Медиана</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="metrics-note">
-        Если % выполнения меньше 80%, в таблице отображается "-".
-      </p>
+          </thead>
+          <tbody>
+            {data.map((row) => (
+              <tr key={row.city}>
+                <td>{row.city}</td>
+                <td>{formatPercent(row.percent, threshold)}</td>
+                <td>{row.factSum}</td>
+                <td>{row.medianFact}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </Card>
-  )
-}
+  );
+};

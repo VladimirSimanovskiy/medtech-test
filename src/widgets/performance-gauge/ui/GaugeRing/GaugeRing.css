@@ -1,21 +1,21 @@
 .gauge-track {
   fill: none;
-  stroke: #e5e7eb;
+  stroke: var(--color-border);
   stroke-linecap: round;
 }
 
 .gauge-progress {
   fill: none;
-  stroke: #4f6df5;
+  stroke: var(--color-accent);
   stroke-linecap: round;
 }
 
 .gauge-value-text {
-  fill: #111827;
+  fill: var(--color-text);
   font-family: inherit;
 }
 
 .gauge-value-text__value {
-  font-size: 44px;
+  font-size: var(--font-size-3xl);
   font-weight: 700;
 }

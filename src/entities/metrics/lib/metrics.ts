@@ -13,10 +13,11 @@ export const median = (values: number[]) => {
   return sorted[middle];
 };
 
-export const formatPercent = (value: number, threshold = 80) => {
-  if (!Number.isFinite(value)) return "-";
-  if (value < threshold) return "-";
-  return `${Math.round(value)}%`;
+export const formatPercent = (value: number, threshold?: number) => {
+  if (!Number.isFinite(value)) return "";
+  const formattedValue = Math.round(value) + "%";
+  const treshholdExists = threshold && value < threshold;
+  return treshholdExists ? `!${formattedValue}!` : formattedValue;
 };
 
 export const buildCitySummaries = (
