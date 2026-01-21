@@ -22,6 +22,16 @@
   font-weight: 600;
 }
 
+.metrics-percent {
+  display: inline-flex;
+  align-items: center;
+}
+
+.metrics-alert-icon {
+  margin-left: 6px;
+  color: var(--color-accent);
+}
+
 .metrics-note {
   margin: 0;
   font-size: var(--font-size-sm);

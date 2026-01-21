@@ -1,24 +1,5 @@
+import { median, sum } from "@/shared/lib/number";
 import type { City, CitySummary, DataRow, Totals } from "../model/types";
-
-export const sum = (values: number[]) =>
-  values.reduce((acc, value) => acc + value, 0);
-
-export const median = (values: number[]) => {
-  if (values.length === 0) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  if (sorted.length % 2 === 0) {
-    return (sorted[middle - 1] + sorted[middle]) / 2;
-  }
-  return sorted[middle];
-};
-
-export const formatPercent = (value: number, threshold?: number) => {
-  if (!Number.isFinite(value)) return "";
-  const formattedValue = Math.round(value) + "%";
-  const treshholdExists = threshold && value < threshold;
-  return treshholdExists ? `!${formattedValue}!` : formattedValue;
-};
 
 export const buildCitySummaries = (
   rows: DataRow[],

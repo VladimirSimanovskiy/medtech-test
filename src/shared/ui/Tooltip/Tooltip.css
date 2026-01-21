@@ -1,0 +1,57 @@
+.tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  outline: none;
+}
+
+.tooltip__trigger {
+  display: inline-flex;
+  align-items: center;
+  outline: none;
+}
+
+.tooltip__bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  padding: 6px 10px;
+  background: var(--color-title);
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  border-radius: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.tooltip--align-right .tooltip__bubble {
+  left: auto;
+  right: 0;
+}
+
+.tooltip__bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 12px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 6px solid var(--color-title);
+}
+
+.tooltip--align-right .tooltip__bubble::after {
+  left: auto;
+  right: 12px;
+}
+
+.tooltip--open .tooltip__bubble {
+  opacity: 1;
+  transform: translateY(0);
+}

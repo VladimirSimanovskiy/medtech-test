@@ -1,5 +1,7 @@
-import { buildCitySummaries, formatPercent, rows } from "@/entities/metrics";
-import { Card } from "@/shared/ui";
+import { buildCitySummaries, rows } from "@/entities/metrics";
+import { Card, Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui";
+import { AlertTriangle } from "lucide-react";
+import { formatPercent } from "../lib/formatPercent";
 import "./CityMetricsTableWidget.css";
 
 const threshold = 80;
@@ -24,7 +26,25 @@ export const CityMetricsTableWidget = () => {
             {data.map((row) => (
               <tr key={row.city}>
                 <td>{row.city}</td>
-                <td>{formatPercent(row.percent, threshold)}</td>
+                <td>
+                  <span className="metrics-percent">
+                    {formatPercent(row.percent)}
+                    {row.percent < threshold ? (
+                      <Tooltip>
+                        <TooltipTrigger>
+                          <AlertTriangle
+                            className="metrics-alert-icon"
+                            size={16}
+                            aria-hidden="true"
+                          />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          Низкий процент выполнения плана
+                        </TooltipContent>
+                      </Tooltip>
+                    ) : null}
+                  </span>
+                </td>
                 <td>{row.factSum}</td>
                 <td>{row.medianFact}</td>
               </tr>
